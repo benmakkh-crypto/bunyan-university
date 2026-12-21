@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تسجيل الطلبة — جامعة بنيان العالمية</title>
+<meta name="description" content="استبانة التعرّف على الطلبة — جامعة بنيان العالمية">
+<meta name="theme-color" content="#1e2f52">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1e2f52;--navy2:#2b4372;--gold:#b88c2e;--gold2:#e3c27a;--gold3:#f6e6bd;--ink:#1e2f52;--mute:#6f6a5c;--line:#e7dcc2;--bg:#fbf8f1;--card:#fffdf8;--err:#b3261e;--ok:#1e6b46;--r:18px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:600 17px/1.75 "Noto Naskh Arabic",Inter,serif;
+background-image:radial-gradient(circle at 12% 8%,rgba(227,194,122,.22),transparent 38%),radial-gradient(circle at 92% 30%,rgba(30,47,82,.07),transparent 40%),
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M20 120V60a40 40 0 0 1 80 0v60' fill='none' stroke='%23e3c27a' stroke-opacity='.22' stroke-width='2'/%3E%3C/svg%3E");}
+body.lt-ltr{font-family:Inter,"Noto Naskh Arabic",sans-serif}
+a{color:var(--navy2)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,248,241,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:12px;padding:10px 0}
+.logo{background:var(--navy);color:#fff;border-radius:14px;padding:6px 14px;font:700 20px Amiri,serif;box-shadow:0 6px 16px -8px rgba(30,47,82,.8);text-decoration:none}
+.brand{line-height:1.25}.brand b{display:block;font-size:15px}.brand span{font-size:12.5px;color:var(--gold)}
+.sp{flex:1}
+.lang{display:flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;font:700 13px Inter,"Noto Naskh Arabic",sans-serif;color:var(--mute);padding:5px 11px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.hero{text-align:center;padding:34px 0 10px}
+.emb{width:92px;height:92px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#fbf3dc);border:2px solid var(--gold2);box-shadow:0 0 0 8px rgba(227,194,122,.18),0 18px 34px -18px rgba(90,65,20,.6);font:700 26px Amiri,serif;color:var(--navy)}
+h1{font:700 clamp(30px,6vw,44px)/1.25 Amiri,serif;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 auto;max-width:560px;font-size:16px}
+.rule{width:80px;height:3px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);margin:14px auto}
+/* stepper */
+.steps{display:flex;align-items:center;gap:6px;justify-content:center;margin:18px 0 6px;list-style:none;padding:0}
+.steps li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.steps li i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:#fff;font:800 14px Inter,sans-serif;font-style:normal;color:var(--mute);transition:.25s}
+.steps li.on i{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 0 0 5px rgba(30,47,82,.12)}
+.steps li.done i{background:var(--gold2);border-color:var(--gold2);color:var(--navy)}
+.steps li.on{color:var(--navy)}
+.steps li.bar{width:34px;height:2px;background:var(--line);flex:none}
+.prog{height:6px;border-radius:99px;background:#efe6cf;overflow:hidden;margin:10px auto 0;max-width:520px}
+.prog b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .35s}
+/* card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 60px -40px rgba(60,45,15,.55);padding:26px clamp(16px,4vw,34px);margin:20px 0 34px;position:relative}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:5px;border-radius:26px 26px 0 0;background:linear-gradient(90deg,var(--navy),var(--gold2),var(--navy))}
+.st{display:none;animation:fi .35s ease}
+.st.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.st h2{font:700 25px Amiri,serif;margin:0 0 2px;display:flex;align-items:center;gap:10px}
+.st h2 .n{width:34px;height:34px;border-radius:10px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font:800 15px Inter,sans-serif}
+.st .sub{color:var(--mute);font-size:14.5px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+label.l{font-weight:700;font-size:15.5px}
+.l em{color:var(--err);font-style:normal;margin-inline-start:3px}
+.hint{font-size:13px;color:var(--mute);margin-top:-2px}
+input[type=text],input[type=email],input[type=tel],input[type=url],select{width:100%;min-height:52px;border:1.6px solid #dccfae;border-radius:14px;background:#fff;padding:10px 14px;font:600 16.5px "Noto Naskh Arabic",Inter,serif;color:var(--ink);transition:border-color .2s,box-shadow .2s;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231e2f52' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;padding-left:38px}
+[dir=ltr] select{background-position:right 14px center;padding-left:14px;padding-right:38px}
+input::placeholder{color:#b1a88f;font-weight:500}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(227,194,122,.35)}
+.f.bad input,.f.bad select,.f.bad .opts{border-color:var(--err)!important}
+.f .er{display:none;color:var(--err);font-size:13px;font-weight:700}
+.f.bad .er{display:block}
+.ltr{direction:ltr;text-align:left}
+[dir=rtl] .ltr::placeholder{text-align:right}
+.ph{display:flex;gap:8px;direction:ltr}
+.ph select{flex:0 0 118px;font-family:Inter,sans-serif;font-size:15px}
+/* option cards */
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;border:1.6px solid transparent;border-radius:16px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.opt>span{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border:1.6px solid #dccfae;border-radius:14px;background:#fff;font-weight:700;transition:.2s;cursor:pointer}
+.opt>span:before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #cbbd98;background:#fff;transition:.2s}
+.opt input:checked+span{border-color:var(--navy);background:#f3f5fa;box-shadow:0 0 0 3px rgba(30,47,82,.12)}
+.opt input:checked+span:before{border-color:var(--navy);background:radial-gradient(circle,var(--navy) 45%,#fff 50%)}
+.opt input:focus-visible+span{box-shadow:0 0 0 4px rgba(227,194,122,.5)}
+.opt b{display:block}.opt small{display:block;font-size:12.5px;color:var(--mute);font-weight:600}
+.lvls{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.lvls .opt>span{justify-content:center;text-align:center;min-height:50px;padding:8px}
+.lvls .opt>span:before{display:none}
+.lvls .opt input:checked+span{background:var(--navy);color:#fff}
+.geo{display:flex;gap:8px;flex-wrap:wrap}
+.geo input{flex:1 1 240px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 24px;border-radius:14px;border:1.6px solid var(--navy);background:var(--navy);color:#fff;font:700 17px "Noto Naskh Arabic",Inter,serif;cursor:pointer;text-decoration:none;transition:.2s;box-shadow:0 12px 22px -14px rgba(30,47,82,.9)}
+.btn:hover{background:var(--navy2)}
+.btn.gh{background:#fff;color:var(--navy);box-shadow:none}
+.btn.gh:hover{background:#f3f5fa}
+.btn.gold{background:linear-gradient(180deg,#e9c46a,#c99a35);border-color:#b88c2e;color:var(--navy)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.sm{min-height:52px;padding:8px 16px;font-size:15px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;padding-top:18px;border-top:1px dashed var(--line)}
+.nav .sp{flex:1}
+/* review */
+.rv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rv div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.rv dt{font-size:13px;color:var(--mute)}.rv dd{margin:0;font-weight:700;word-break:break-word}
+.rv .full{grid-column:1/-1}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:15px;background:#fbf3dc;border:1px solid var(--gold3);border-radius:14px;padding:12px 14px}
+.agree input{width:22px;height:22px;flex:none;margin-top:4px;accent-color:var(--navy)}
+.note{border-radius:14px;padding:12px 16px;font-size:14.5px;margin-top:14px}
+.note.warn{background:#fff6e0;border:1px solid #f0d58f}
+.note.bad{background:#fdecea;border:1px solid #f3b9b3;color:var(--err)}
+/* done */
+.done{text-align:center;padding:20px 0}
+.ck{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;background:var(--ok);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(30,107,70,.12);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.ck svg{width:50px;height:50px}
+.ck path{stroke-dasharray:60;stroke-dashoffset:60;animation:dr .6s .25s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.done h2{justify-content:center}
+.hp{position:absolute!important;top:0;inset-inline-start:0;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;clip-path:inset(50%);overflow:hidden}
+[hidden]{display:none!important}
+html,body{overflow-x:hidden}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:0 0 30px}
+@media(max-width:640px){
+ body{font-size:16px}
+ .grid,.rv{grid-template-columns:1fr}
+ .steps li span{display:none}.steps li.bar{width:18px}
+ .brand{display:none}#sOpts{grid-template-columns:1fr}.lvls{grid-template-columns:1fr 1fr}
+ .card{border-radius:22px;margin-top:14px}
+ .nav{position:sticky;bottom:0;background:var(--card);margin:20px -16px -26px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-radius:0 0 22px 22px;box-shadow:0 -10px 20px -16px rgba(0,0,0,.3)}
+ .nav .btn{flex:1}
+ .hero{padding-top:22px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+<a class="logo" href="./" title="لوحة الطلبة">بنيان</a>
+<div class="brand"><b data-t="uni">جامعة بنيان العالمية</b><span data-t="survey">استبانة التعرّف على الطلبة</span></div>
+<div class="sp"></div>
+<div class="lang" role="group" aria-label="Language"><button data-l="ar" aria-pressed="true">العربية</button><button data-l="id" aria-pressed="false">Indonesia</button><button data-l="en" aria-pressed="false">English</button></div>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+<div class="emb">بنيان</div>
+<h1 data-t="h1">أهلاً بك في جامعة بنيان</h1>
+<p class="lead" data-t="lead">نرجو تعبئة هذه الاستبانة بدقة، لنتعرّف عليك ونخدمك بشكل أفضل. لا تستغرق أكثر من دقيقتين.</p>
+<div class="rule"></div>
+<ol class="steps" id="steps">
+<li class="on"><i>1</i><span data-t="s1">بياناتك</span></li><li class="bar" aria-hidden="true"></li>
+<li><i>2</i><span data-t="s2">الإقامة</span></li><li class="bar" aria-hidden="true"></li>
+<li><i>3</i><span data-t="s3">الدراسة</span></li><li class="bar" aria-hidden="true"></li>
+<li><i>4</i><span data-t="s4">المراجعة</span></li>
+</ol>
+<div class="prog"><b id="pbar"></b></div>
+</section>
+
+<form class="card" id="frm" novalidate autocomplete="on">
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<!-- step 1 -->
+<div class="st on" data-s="1">
+<h2><span class="n">1</span><span data-t="s1h">بياناتك الشخصية</span></h2>
+<p class="sub" data-t="s1p">اكتب اسمك كما في جواز السفر أو الهوية.</p>
+<div class="grid">
+<div class="f full"><label class="l" for="name"><span data-t="name">الاسم الكامل</span><em>*</em></label>
+<input type="text" id="name" name="name" autocomplete="name" maxlength="80" data-ph="namep" placeholder="مثال: محمد عبد الله أحمد">
+<span class="er" data-t="eName">اكتب اسمك الكامل (كلمتان على الأقل).</span></div>
+
+<div class="f"><label class="l" for="nat"><span data-t="nat">الجنسية</span><em>*</em></label>
+<select id="nat" name="nat"></select>
+<span class="er" data-t="eReq">هذا الحقل مطلوب.</span></div>
+<div class="f" id="natOW" hidden><label class="l" for="natO"><span data-t="natO">اكتب الجنسية</span><em>*</em></label>
+<input type="text" id="natO" name="natO" maxlength="40">
+<span class="er" data-t="eReq">هذا الحقل مطلوب.</span></div>
+
+<div class="f full"><span class="l"><span data-t="gender">الجنس</span><em>*</em></span>
+<div class="opts" id="gOpts" role="radiogroup">
+<label class="opt"><input type="radio" name="g" value="ذكر"><span data-t="male">ذكر</span></label>
+<label class="opt"><input type="radio" name="g" value="أنثى"><span data-t="female">أنثى</span></label>
+</div><span class="er" data-t="eChoose">اختر أحد الخيارات.</span></div>
+
+<div class="f"><label class="l" for="phone"><span data-t="phone">رقم الجوال (واتساب)</span><em>*</em></label>
+<div class="ph"><select id="cc" aria-label="رمز الدولة"></select><input type="tel" id="phone" name="phone" class="ltr" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="812 3456 7890"></div>
+<span class="er" data-t="ePhone">اكتب رقماً صحيحاً (8 أرقام على الأقل).</span></div>
+
+<div class="f"><label class="l" for="email"><span data-t="email">البريد الإلكتروني</span><em>*</em></label>
+<input type="email" id="email" name="email" class="ltr" autocomplete="email" inputmode="email" maxlength="80" placeholder="name@gmail.com">
+<span class="er" data-t="eEmail">اكتب بريداً إلكترونياً صحيحاً.</span></div>
+</div>
+</div>
+
+<!-- step 2 -->
+<div class="st" data-s="2">
+<h2><span class="n">2</span><span data-t="s2h">مكان الإقامة الحالي</span></h2>
+<p class="sub" data-t="s2p">أين تقيم الآن؟ يساعدنا هذا في معرفة توزّع الطلبة.</p>
+<div class="grid">
+<div class="f"><label class="l" for="ctry"><span data-t="ctry">دولة الإقامة</span><em>*</em></label>
+<select id="ctry" name="ctry"></select>
+<span class="er" data-t="eReq">هذا الحقل مطلوب.</span></div>
+<div class="f" id="ctryOW" hidden><label class="l" for="ctryO"><span data-t="ctryO">اكتب اسم الدولة</span><em>*</em></label>
+<input type="text" id="ctryO" name="ctryO" maxlength="40">
+<span class="er" data-t="eReq">هذا الحقل مطلوب.</span></div>
+<div class="f" id="provW"><label class="l" for="prov"><span data-t="prov">الإقليم (Provinsi)</span><em>*</em></label>
+<select id="prov" name="prov"></select>
+<span class="er" data-t="eReq">هذا الحقل مطلوب.</span></div>
+<div class="f full"><label class="l" for="city"><span data-t="city">المدينة أو المحافظة</span><em>*</em></label>
+<input type="text" id="city" name="city" maxlength="80" data-ph="cityp" placeholder="مثال: بوغور / Kabupaten Bogor">
+<span class="er" data-t="eReq">هذا الحقل مطلوب.</span></div>
+<div class="f full"><label class="l" for="map"><span data-t="map">موقعك على خرائط Google</span> <small style="color:var(--mute)" data-t="opt">(اختياري)</small></label>
+<div class="geo"><input type="url" id="map" name="map" class="ltr" maxlength="300" placeholder="https://maps.app.goo.gl/..."><button type="button" class="btn gh sm" id="geoBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg><span data-t="geo">حدّد موقعي</span></button></div>
+<span class="hint" id="geoMsg" data-t="geoH">اضغط «حدّد موقعي» أو الصق رابط موقعك من تطبيق الخرائط.</span>
+<span class="er" data-t="eMap">الرابط يجب أن يبدأ بـ https://</span></div>
+</div>
+</div>
+
+<!-- step 3 -->
+<div class="st" data-s="3">
+<h2><span class="n">3</span><span data-t="s3h">دراستك في الجامعة</span></h2>
+<p class="sub" data-t="s3p">اختر تخصصك ومستواك الحالي.</p>
+<div class="grid">
+<div class="f full"><span class="l"><span data-t="spec">التخصص</span><em>*</em></span>
+<div class="opts" id="sOpts" role="radiogroup">
+<label class="opt"><input type="radio" name="spec" value="الأحوال الشخصية"><span><b><span data-t="sp1">الأحوال الشخصية</span><small>Ahwal Syakhshiyah</small></b></span></label>
+<label class="opt"><input type="radio" name="spec" value="اللغة العربية"><span><b><span data-t="sp2">اللغة العربية</span><small>Bahasa Arab</small></b></span></label>
+<label class="opt"><input type="radio" name="spec" value="الدعوة"><span><b><span data-t="sp3">الدعوة</span><small>Dakwah</small></b></span></label>
+</div><span class="er" data-t="eChoose">اختر أحد الخيارات.</span></div>
+<div class="f full"><span class="l"><span data-t="lv">المستوى الدراسي الحالي</span><em>*</em></span>
+<div class="opts lvls" id="lOpts" role="radiogroup"></div>
+<span class="er" data-t="eChoose">اختر أحد الخيارات.</span></div>
+<div class="f full"><label class="l" for="inst"><span data-t="inst">المعهد أو المدرسة التي تخرّجت منها</span><em>*</em></label>
+<input type="text" id="inst" name="inst" maxlength="120" data-ph="instp" placeholder="مثال: معهد دار الفتح – لامبونغ">
+<span class="er" data-t="eReq">هذا الحقل مطلوب.</span></div>
+</div>
+</div>
+
+<!-- step 4 -->
+<div class="st" data-s="4">
+<h2><span class="n">4</span><span data-t="s4h">راجع بياناتك</span></h2>
+<p class="sub" data-t="s4p">تأكد أن كل شيء صحيح قبل الإرسال. يمكنك الرجوع للتعديل.</p>
+<dl class="rv" id="rv"></dl>
+<label class="agree"><input type="checkbox" id="agree"><span data-t="agree">أقرّ بأن البيانات صحيحة، وأوافق على استخدامها لأغراض الجامعة التعليمية والإدارية فقط.</span></label>
+<div class="note bad" id="sendErr" hidden></div>
+</div>
+
+<!-- done -->
+<div class="st" data-s="5">
+<div class="done">
+<div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h2 data-t="okH">تم استلام بياناتك بنجاح</h2>
+<p class="sub" data-t="okP">جزاك الله خيراً. وصلت بياناتك إلى الجامعة، وستظهر في لوحة الطلبة خلال دقائق.</p>
+<p id="okName" style="font:700 22px Amiri,serif;margin:6px 0 18px"></p>
+<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn gold" href="./" data-t="toDash">عرض لوحة الطلبة</a><button type="button" class="btn gh" id="again" data-t="again">تسجيل طالب آخر</button></div>
+</div>
+</div>
+
+<div class="nav" id="nav">
+<button type="button" class="btn gh" id="back" hidden><span data-t="back">السابق</span></button>
+<div class="sp"></div>
+<button type="button" class="btn" id="next"><span data-t="next">التالي</span> <span aria-hidden="true" class="arw">←</span></button>
+<button type="submit" class="btn gold" id="send" hidden><span data-t="send">إرسال البيانات</span></button>
+</div>
+<div class="note warn" id="offNote" hidden></div>
+</form>
+</main>
+<footer data-t="foot">جامعة بنيان العالمية · بياناتك تُحفظ لدى الجامعة ولا تُعرض أرقام الجوال والبريد علناً.</footer>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const FORM_URL='https://docs.google.com/forms/d/1bJFgjuj99ttCRFCnNWsIP4pnvhGeuNmqfp92cj01jlg/viewform';
+const NATS=[['إندونيسيا','Indonesia','Indonesia','+62'],['السعودية','Arab Saudi','Saudi Arabia','+966'],['مصر','Mesir','Egypt','+20'],['السودان','Sudan','Sudan','+249'],['إثيوبيا','Etiopia','Ethiopia','+251'],['نيجيريا','Nigeria','Nigeria','+234'],['الفلبين','Filipina','Philippines','+63'],['تايلاند','Thailand','Thailand','+66'],['ماليزيا','Malaysia','Malaysia','+60'],['سنغافورة','Singapura','Singapore','+65'],['جزر القمر','Komoro','Comoros','+269'],['الهند','India','India','+91'],['باكستان','Pakistan','Pakistan','+92'],['بنغلاديش','Bangladesh','Bangladesh','+880'],['أفغانستان','Afganistan','Afghanistan','+93'],['اليمن','Yaman','Yemen','+967'],['سوريا','Suriah','Syria','+963'],['الصومال','Somalia','Somalia','+252'],['كينيا','Kenya','Kenya','+254'],['غانا','Ghana','Ghana','+233'],['قطر','Qatar','Qatar','+974'],['روسيا','Rusia','Russia','+7'],['البرازيل','Brasil','Brazil','+55'],['__o','Lainnya','Other','']];
+const PROVS=[['آتشيه','Aceh'],['سومطرة الشمالية','Sumatera Utara'],['سومطرة الغربية','Sumatera Barat'],['رياو','Riau'],['جزر رياو','Kepulauan Riau'],['جامبي','Jambi'],['بنغكولو','Bengkulu'],['سومطرة الجنوبية','Sumatera Selatan'],['جزر بانكا بليتونغ','Kep. Bangka Belitung'],['لامبونغ','Lampung'],['جاكرتا','DKI Jakarta'],['بانتن','Banten'],['جاوة الغربية','Jawa Barat'],['جاوة الوسطى','Jawa Tengah'],['يوجياكارتا','DI Yogyakarta'],['جاوة الشرقية','Jawa Timur'],['بالي','Bali'],['نوسا تينغارا الغربية','Nusa Tenggara Barat'],['نوسا تينغارا الشرقية','Nusa Tenggara Timur'],['كاليمانتان الغربية','Kalimantan Barat'],['كاليمانتان الوسطى','Kalimantan Tengah'],['كاليمانتان الجنوبية','Kalimantan Selatan'],['كاليمانتان الشرقية','Kalimantan Timur'],['كاليمانتان الشمالية','Kalimantan Utara'],['سولاوسي الشمالية','Sulawesi Utara'],['غورونتالو','Gorontalo'],['سولاوسي الوسطى','Sulawesi Tengah'],['سولاوسي الغربية','Sulawesi Barat'],['سولاوسي الجنوبية','Sulawesi Selatan'],['سولاوسي الجنوبية الشرقية','Sulawesi Tenggara'],['مالوكو','Maluku'],['مالوكو الشمالية','Maluku Utara'],['بابوا الغربية','Papua Barat'],['بابوا','Papua']];
+const LVS=[['التحضيري','Persiapan','Preparatory'],['المستوى الأول','Level 1','Level 1'],['المستوى الثاني','Level 2','Level 2'],['المستوى الثالث','Level 3','Level 3'],['المستوى الرابع','Level 4','Level 4'],['المستوى الخامس','Level 5','Level 5'],['المستوى السادس','Level 6','Level 6'],['المستوى السابع','Level 7','Level 7'],['المستوى الثامن','Level 8','Level 8']];
+const T={
+ar:{},
+id:{uni:'Universitas Internasional Bunyan',survey:'Angket Pengenalan Mahasiswa',h1:'Selamat datang di Universitas Bunyan',lead:'Mohon isi angket ini dengan teliti agar kami dapat mengenal dan melayani Anda lebih baik. Hanya sekitar dua menit.',s1:'Data diri',s2:'Domisili',s3:'Studi',s4:'Periksa',s1h:'Data pribadi',s1p:'Tulis nama sesuai paspor atau KTP.',name:'Nama lengkap',namep:'Contoh: Muhammad Abdullah',nat:'Kewarganegaraan',natO:'Tulis kewarganegaraan',gender:'Jenis kelamin',male:'Laki-laki',female:'Perempuan',phone:'Nomor HP (WhatsApp)',email:'Email',s2h:'Domisili saat ini',s2p:'Di mana Anda tinggal sekarang? Ini membantu kami memetakan sebaran mahasiswa.',ctry:'Negara domisili',ctryO:'Tulis nama negara',prov:'Provinsi',city:'Kota / Kabupaten',cityp:'Contoh: Kabupaten Bogor',map:'Lokasi Anda di Google Maps',opt:'(opsional)',geo:'Tentukan lokasi saya',geoH:'Tekan «Tentukan lokasi saya» atau tempel tautan lokasi dari aplikasi peta.',s3h:'Studi Anda di universitas',s3p:'Pilih jurusan dan level Anda saat ini.',spec:'Jurusan',sp1:'Al-Ahwal Asy-Syakhshiyah',sp2:'Bahasa Arab',sp3:'Dakwah',lv:'Level studi saat ini',inst:'Pondok / sekolah asal',instp:'Contoh: PKU Darul Fattah – Lampung',s4h:'Periksa data Anda',s4p:'Pastikan semuanya benar sebelum mengirim. Anda bisa kembali untuk mengubah.',agree:'Saya menyatakan data ini benar dan setuju data digunakan hanya untuk keperluan pendidikan dan administrasi universitas.',okH:'Data Anda berhasil diterima',okP:'Jazakallahu khairan. Data Anda sudah sampai ke universitas dan akan tampil di dasbor mahasiswa dalam beberapa menit.',toDash:'Lihat dasbor mahasiswa',again:'Daftarkan mahasiswa lain',back:'Sebelumnya',next:'Berikutnya',send:'Kirim data',foot:'Universitas Internasional Bunyan · Data Anda disimpan oleh universitas; nomor HP dan email tidak ditampilkan untuk umum.',eName:'Tulis nama lengkap (minimal dua kata).',eReq:'Wajib diisi.',eChoose:'Pilih salah satu.',ePhone:'Tulis nomor yang benar (minimal 8 angka).',eEmail:'Tulis email yang benar.',eMap:'Tautan harus diawali https://',choose:'— Pilih —',sending:'Mengirim…',geoWait:'Mencari lokasi…',geoOk:'Lokasi ditemukan ✓',geoNo:'Lokasi tidak dapat ditentukan. Tempel tautan secara manual.',errSend:'Pengiriman gagal. Periksa internet Anda lalu coba lagi.',off:'Pendaftaran langsung belum aktif. Silakan isi melalui formulir resmi:',offBtn:'Buka formulir resmi',agreeE:'Centang persetujuan terlebih dahulu.',rName:'Nama',rNat:'Kewarganegaraan',rG:'Jenis kelamin',rPh:'HP',rEm:'Email',rRes:'Domisili',rMap:'Lokasi',rSpec:'Jurusan',rLv:'Level',rInst:'Asal sekolah',none:'—'},
+en:{uni:'Bunyan International University',survey:'Student Introduction Survey',h1:'Welcome to Bunyan University',lead:'Please fill in this survey carefully so we can know you and serve you better. It takes about two minutes.',s1:'About you',s2:'Residence',s3:'Studies',s4:'Review',s1h:'Personal details',s1p:'Write your name as in your passport or ID.',name:'Full name',namep:'e.g. Muhammad Abdullah',nat:'Nationality',natO:'Type your nationality',gender:'Gender',male:'Male',female:'Female',phone:'Mobile (WhatsApp)',email:'Email',s2h:'Current residence',s2p:'Where do you live now? This helps us map where our students are.',ctry:'Country of residence',ctryO:'Type the country',prov:'Province',city:'City / Regency',cityp:'e.g. Bogor Regency',map:'Your location on Google Maps',opt:'(optional)',geo:'Locate me',geoH:'Tap «Locate me» or paste a link from your maps app.',s3h:'Your studies',s3p:'Choose your major and current level.',spec:'Major',sp1:'Personal Status Law',sp2:'Arabic Language',sp3:'Da‘wah',lv:'Current level',inst:'Institute / school you graduated from',instp:'e.g. PKU Darul Fattah – Lampung',s4h:'Review your details',s4p:'Make sure everything is correct before sending. You can go back to edit.',agree:'I confirm these details are correct and agree to their use for the university’s educational and administrative purposes only.',okH:'Your details were received',okP:'Jazakallahu khairan. Your details reached the university and will appear on the students dashboard within minutes.',toDash:'View students dashboard',again:'Register another student',back:'Back',next:'Next',send:'Send',foot:'Bunyan International University · Your data is kept by the university; phone numbers and emails are never shown publicly.',eName:'Write your full name (at least two words).',eReq:'This field is required.',eChoose:'Choose one option.',ePhone:'Enter a valid number (at least 8 digits).',eEmail:'Enter a valid email.',eMap:'The link must start with https://',choose:'— Choose —',sending:'Sending…',geoWait:'Finding your location…',geoOk:'Location found ✓',geoNo:'Could not get your location. Paste a link instead.',errSend:'Sending failed. Check your connection and try again.',off:'Direct registration is not active yet. Please use the official form:',offBtn:'Open official form',agreeE:'Please tick the agreement first.',rName:'Name',rNat:'Nationality',rG:'Gender',rPh:'Mobile',rEm:'Email',rRes:'Residence',rMap:'Location',rSpec:'Major',rLv:'Level',rInst:'Graduated from',none:'—'}
+};
+const AR={choose:'— اختر —',sending:'جارٍ الإرسال…',geoWait:'جارٍ تحديد الموقع…',geoOk:'تم تحديد الموقع ✓',geoNo:'تعذّر تحديد الموقع. الصق الرابط يدوياً.',errSend:'تعذّر الإرسال. تأكد من الاتصال بالإنترنت ثم حاول مرة أخرى.',off:'التسجيل المباشر غير مفعّل بعد. يمكنك التسجيل عبر النموذج الرسمي:',offBtn:'فتح النموذج الرسمي',agreeE:'ضع علامة على الإقرار أولاً.',rName:'الاسم',rNat:'الجنسية',rG:'الجنس',rPh:'الجوال',rEm:'البريد',rRes:'الإقامة',rMap:'الموقع',rSpec:'التخصص',rLv:'المستوى',rInst:'المعهد',none:'—'};
+document.querySelectorAll('[data-t]').forEach(e=>{AR[e.dataset.t]=AR[e.dataset.t]||e.textContent.trim()});
+document.querySelectorAll('[data-ph]').forEach(e=>{AR[e.dataset.ph]=e.placeholder});
+let L='ar';try{L=localStorage.getItem('bnL')||(/^id/.test(navigator.language)?'id':'ar')}catch(e){}
+const t=k=>(L==='ar'?AR[k]:T[L][k])??AR[k]??k;
+const li=L2=>L2==='ar'?0:L2==='id'?1:2;
+const fillSelects=()=>{
+ const keep={nat:$('nat').value,ctry:$('ctry').value,prov:$('prov').value,cc:$('cc').value};
+ const opt=(v,x)=>`<option value="${v}">${x}</option>`;
+ const nm=r=>r[0]==='__o'?(L==='ar'?'أخرى':r[li(L)]):(L==='ar'?r[0]:r[li(L)]+(L==='ar'?'':` — ${r[0]}`));
+ $('nat').innerHTML=opt('',t('choose'))+NATS.map(r=>opt(r[0],nm(r))).join('');
+ $('ctry').innerHTML=opt('',t('choose'))+NATS.map(r=>opt(r[0],nm(r))).join('');
+ $('prov').innerHTML=opt('',t('choose'))+PROVS.map(p=>opt(p[0],L==='ar'?`${p[0]} — ${p[1]}`:`${p[1]} — ${p[0]}`)).join('');
+ const ccs=[...new Map(NATS.filter(r=>r[3]).map(r=>[r[3],r])).values()];
+ $('cc').innerHTML=ccs.map(r=>opt(r[3],`${r[3]} ${r[2]}`)).join('')+opt('','+ …');
+ for(const k in keep)if(keep[k]!==undefined&&keep[k]!=='')$(k).value=keep[k];
+ if(!keep.cc)$('cc').value='+62';
+ $('lOpts').innerHTML=LVS.map((r,i)=>`<label class="opt"><input type="radio" name="lv" value="${r[0]}"${state.lv===r[0]?' checked':''}><span>${L==='ar'?r[0]:r[li(L)]}</span></label>`).join('');
+};
+const state={};
+const applyLang=()=>{document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.body.classList.toggle('lt-ltr',L!=='ar');
+ document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=t(e.dataset.ph)});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+ document.querySelectorAll('.arw').forEach(a=>a.textContent=L==='ar'?'←':'→');
+ fillSelects();if(step===4)review();updOff()};
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem('bnL',L)}catch(_){}applyLang()});
+/* dependent fields */
+const syncDeps=()=>{$('natOW').hidden=$('nat').value!=='__o';const c=$('ctry').value;$('ctryOW').hidden=c!=='__o';$('provW').hidden=!(c==='إندونيسيا');};
+$('nat').addEventListener('change',()=>{const n=$('nat').value;if(n&&!$('ctry').value&&n!=='__o'){}const r=NATS.find(x=>x[0]===n);if(r&&r[3]&&!$('phone').value)$('cc').value=r[3];syncDeps()});
+$('ctry').addEventListener('change',syncDeps);
+/* validation */
+const val=id=>($(id).value||'').trim();
+const radio=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||'';
+const mark=(el,bad)=>{const f=el.closest('.f');f.classList.toggle('bad',bad);return !bad};
+const emailOk=s=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+const digits=s=>s.replace(/\D/g,'');
+const checks={
+1:()=>[mark($('name'),val('name').split(/\s+/).filter(Boolean).length<2),mark($('nat'),!val('nat')),$('natOW').hidden||mark($('natO'),!val('natO')),mark($('gOpts'),!radio('g')),mark($('phone'),digits(val('phone')).length<8),mark($('email'),!emailOk(val('email')))],
+2:()=>[mark($('ctry'),!val('ctry')),$('ctryOW').hidden||mark($('ctryO'),!val('ctryO')),$('provW').hidden||mark($('prov'),!val('prov')),mark($('city'),val('city').length<2),mark($('map'),!!val('map')&&!/^https?:\/\//i.test(val('map')))],
+3:()=>[mark($('sOpts'),!radio('spec')),mark($('lOpts'),!radio('lv')),mark($('inst'),val('inst').length<3)]};
+document.querySelectorAll('#frm input,#frm select').forEach(el=>el.addEventListener(el.type==='radio'||el.tagName==='SELECT'?'change':'input',()=>{const f=el.closest('.f');if(f&&f.classList.contains('bad'))f.classList.remove('bad')}));
+$('frm').addEventListener('change',e=>{if(e.target.name==='lv')state.lv=e.target.value});
+/* steps */
+let step=1;
+const show=s=>{step=s;document.querySelectorAll('.st').forEach(x=>x.classList.toggle('on',+x.dataset.s===s));
+ document.querySelectorAll('#steps li:not(.bar)').forEach((li,i)=>{li.classList.toggle('on',i+1===s);li.classList.toggle('done',i+1<s)});
+ $('pbar').style.width=Math.min(100,(s-1)/4*100+(s>4?0:6))+'%';
+ $('back').hidden=s===1||s===5;$('next').hidden=s>=4;$('send').hidden=s!==4;$('nav').hidden=s===5;
+ if(s===4)review();if(s===5)$('pbar').style.width='100%';
+ const c=$('frm').getBoundingClientRect();if(c.top<0||c.top>innerHeight*.5)scrollTo({top:scrollY+c.top-90,behavior:'smooth'});
+ const first=document.querySelector(`.st[data-s="${s}"] input:not([type=radio]):not(.hp),.st[data-s="${s}"] select`);if(first&&s<4&&matchMedia('(min-width:641px)').matches)setTimeout(()=>first.focus({preventScroll:true}),250)};
+$('next').addEventListener('click',()=>{const ok=checks[step]().every(Boolean);if(!ok){const b=document.querySelector(`.st[data-s="${step}"] .f.bad`);b&&b.scrollIntoView({behavior:'smooth',block:'center'});return}show(step+1)});
+$('back').addEventListener('click',()=>show(step-1));
+document.querySelectorAll('#steps li:not(.bar)').forEach((li,i)=>li.addEventListener('click',()=>{if(i+1<step&&step<5)show(i+1)}));
+/* data */
+const data=()=>{const nat=val('nat')==='__o'?val('natO'):val('nat');const ct=val('ctry')==='__o'?val('ctryO'):val('ctry');
+ const city=ct==='إندونيسيا'?`${val('city')}، ${val('prov')}، إندونيسيا`:`${val('city')}، ${ct}`;
+ return{name:val('name').replace(/\s+/g,' '),nat,g:radio('g'),phone:(val('cc')+' '+digits(val('phone')).replace(/^0+/,'')).trim(),email:val('email').toLowerCase(),city,spec:radio('spec'),level:radio('lv'),inst:val('inst'),map:val('map'),lang:L}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const review=()=>{const d=data();const gl=d.g==='ذكر'?t('male'):d.g==='أنثى'?t('female'):'';const sp={'الأحوال الشخصية':t('sp1'),'اللغة العربية':t('sp2'),'الدعوة':t('sp3')}[d.spec]||'';const lv=(LVS.find(r=>r[0]===d.level)||[])[li(L)]||'';
+ const it=(k,v,c='',ltr)=>`<div class="${c}"><dt>${t(k)}</dt><dd${ltr?' dir="ltr" style="text-align:end"':''}>${esc(v||t('none'))}</dd></div>`;
+ $('rv').innerHTML=it('rName',d.name,'full')+it('rNat',d.nat)+it('rG',gl)+it('rPh',d.phone,'',1)+it('rEm',d.email,'',1)+it('rRes',d.city,'full')+(d.map?it('rMap',d.map,'full',1):'')+it('rSpec',sp)+it('rLv',lv)+it('rInst',d.inst,'full')};
+/* geolocation */
+$('geoBtn').addEventListener('click',()=>{const m=$('geoMsg');if(!navigator.geolocation){m.textContent=t('geoNo');return}m.textContent=t('geoWait');
+ navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude.toFixed(5),lo=p.coords.longitude.toFixed(5);$('map').value=`https://www.google.com/maps?q=${la},${lo}`;m.textContent=t('geoOk');$('map').closest('.f').classList.remove('bad')},()=>{m.textContent=t('geoNo')},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})});
+/* endpoint */
+let EP=window.LIVE_URL||'';
+const updOff=()=>{const n=$('offNote');if(EP){n.hidden=true;return}n.hidden=step!==4;n.innerHTML=`${esc(t('off'))} <a class="btn gh sm" style="margin-top:8px" href="${FORM_URL}" target="_blank" rel="noopener">${esc(t('offBtn'))} ↗</a>`};
+(async()=>{if(!EP&&location.protocol!=='file:'){try{const r=await fetch('config.json',{cache:'no-store'});if(r.ok){const j=await r.json();EP=j.live||''}}catch(e){}}updOff()})();
+/* draft save */
+const KEY='bnDraft';
+const saveDraft=()=>{try{const d={};$('frm').querySelectorAll('input:not([type=checkbox]):not(.hp),select').forEach(el=>{if(el.type==='radio'){if(el.checked)d[el.name]=el.value}else d[el.id]=el.value});localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+const loadDraft=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in d){const el=$(k);if(el&&el.type!=='radio')el.value=d[k];else{const r=document.querySelector(`input[name="${k}"][value="${CSS.escape(d[k])}"]`);if(r)r.checked=true;if(k==='lv')state.lv=d[k]}}syncDeps()}catch(e){}};
+$('frm').addEventListener('input',saveDraft);$('frm').addEventListener('change',saveDraft);
+/* submit */
+$('frm').addEventListener('submit',async e=>{e.preventDefault();if(step!==4)return;const er=$('sendErr');er.hidden=true;
+ if(!$('agree').checked){er.textContent=t('agreeE');er.hidden=false;return}
+ if(document.querySelector('.hp').value)return;
+ for(const s of [1,2,3])if(!checks[s]().every(Boolean)){show(s);return}
+ if(!EP){updOff();$('offNote').hidden=false;return}
+ const b=$('send'),lbl=b.innerHTML;b.disabled=true;b.textContent=t('sending');
+ const body=JSON.stringify({action:'register',...data()});
+ let ok=false;
+ try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});const j=await r.json().catch(()=>({ok:r.ok}));ok=!!j.ok;if(!ok&&j.error)throw new Error(j.error)}
+ catch(err){try{await fetch(EP,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});ok=true}catch(e2){ok=false}}
+ b.disabled=false;b.innerHTML=lbl;
+ if(ok){$('okName').textContent=data().name;try{localStorage.removeItem(KEY)}catch(e){}show(5)}else{er.textContent=t('errSend');er.hidden=false}});
+$('again').addEventListener('click',()=>{$('frm').reset();state.lv='';$('agree').checked=false;syncDeps();fillSelects();show(1)});
+fillSelects();loadDraft();applyLang();syncDeps();show(1);
+})();
+</script>
+</body>
+</html>

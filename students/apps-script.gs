@@ -19,3 +19,21 @@ function doGet() {
   return ContentService.createTextOutput(JSON.stringify({ updated: new Date().toISOString(), rows: rows }))
     .setMimeType(ContentService.MimeType.JSON);
 }
+
+/** التسجيل من صفحة «تسجيل الطلبة» — يضيف صفاً جديداً في جدول الردود بنفس ترتيب أعمدة النموذج */
+function doPost(e) {
+  var out = function (o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); };
+  try {
+    var d = JSON.parse(e.postData.contents || '{}');
+    var clean = function (s, n) { return String(s || '').replace(/[\u0000-\u001f]/g, ' ').replace(/^[=+\-@]+/, '').trim().slice(0, n || 150); };
+    var row = [new Date(), clean(d.name, 80), clean(d.nat, 40), clean(d.g, 10), "'" + clean(d.phone, 25).replace(/^'/, ''),
+               clean(d.email, 80).toLowerCase(), clean(d.city, 160), clean(d.spec, 40), clean(d.level, 30), clean(d.inst, 150), clean(d.map, 300)];
+    if (!row[1] || !row[5] || !row[7] || !row[8]) return out({ ok: false, error: 'missing' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(row[5])) return out({ ok: false, error: 'email' });
+    var lock = LockService.getScriptLock(); lock.waitLock(20000);
+    try { SpreadsheetApp.getActive().getSheetByName('ردود النموذج 1').appendRow(row); } finally { lock.releaseLock(); }
+    return out({ ok: true });
+  } catch (err) {
+    return out({ ok: false, error: String(err) });
+  }
+}
